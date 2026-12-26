@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VENKY RESIDENCY | Digital Menu</title>
+<style>
+:root{--bg:#101010;--panel:#1b1b1b;--gold:#d9a441;--text:#f7f1e7;--muted:#b8b0a2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{text-align:center;padding:34px 16px 24px;background:linear-gradient(135deg,#21180d,#111)}
+h1{margin:0;color:var(--gold);letter-spacing:3px;font-size:clamp(25px,6vw,38px)}
+header p{color:var(--muted);margin:10px 0 0;letter-spacing:2px;font-size:12px}
+main{max-width:900px;margin:auto;padding:18px}
+.search{width:100%;padding:15px 16px;border:1px solid #554324;border-radius:12px;background:#1b1b1b;color:white;font-size:16px;outline:none}
+.search:focus{border-color:var(--gold)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:15px 0}
+nav a{white-space:nowrap;color:var(--gold);border:1px solid #554324;border-radius:20px;padding:9px 13px;text-decoration:none;font-size:13px}
+section{margin:22px 0}.section-title{color:var(--gold);font-size:21px;border-bottom:1px solid #554324;padding-bottom:10px}
+.menu-item{background:var(--panel);padding:14px 16px;border-radius:10px;margin:10px 0;border:1px solid #292929}
+.menu-item h3{font-size:16px;margin:0 0 5px}.menu-item p{font-size:13px;color:var(--muted);margin:0}
+#noResults{display:none;text-align:center;color:var(--muted);padding:30px}
+footer{text-align:center;color:var(--muted);padding:28px 12px;font-size:12px}
+</style>
+</head>
+<body>
+<header><h1>VENKY RESIDENCY</h1><p>FOOD • FLAVOUR • EXPERIENCE</p></header>
+<main>
+<input id="search" class="search" type="search" placeholder="Search dishes..." aria-label="Search menu">
+<nav>
+<a href="#starters">Starters</a><a href="#maincourse">Indian Main Course</a>
+<a href="#continental">Continental</a><a href="#rice">Rice & Biryani</a>
+<a href="#beverages">Beverages & Desserts</a>
+</nav>
+<div id="menu">
+<section id="starters"><h2 class="section-title">Special Appetizers</h2>
+<div class="menu-item"><h3>Chicken Starters</h3><p>Please confirm dish names and prices with the restaurant.</p></div>
+<div class="menu-item"><h3>Fish & Prawns Starters</h3><p>Please confirm dish names and prices with the restaurant.</p></div>
+<div class="menu-item"><h3>Mutton Starters</h3><p>Please confirm dish names and prices with the restaurant.</p></div>
+<div class="menu-item"><h3>Vegetarian Starters</h3><p>Please confirm dish names and prices with the restaurant.</p></div>
+</section>
+<section id="maincourse"><h2 class="section-title">Indian Main Course</h2>
+<div class="menu-item"><h3>Vegetarian Curries & Dal</h3><p>Please confirm dish names and prices with the restaurant.</p></div>
+<div class="menu-item"><h3>Chicken & Mutton Curries</h3><p>Please confirm dish names and prices with the restaurant.</p></div>
+<div class="menu-item"><h3>Indian Breads</h3><p>Please confirm dish names and prices with the restaurant.</p></div>
+</section>
+<section id="continental"><h2 class="section-title">Continental</h2>
+<div class="menu-item"><h3>Pizzas & Burgers</h3><p>Please confirm dish names and prices with the restaurant.</p></div>
+<div class="menu-item"><h3>Pasta & Small Bites</h3><p>Please confirm dish names and prices with the restaurant.</p></div>
+</section>
+<section id="rice"><h2 class="section-title">Rice, Biryani & Noodles</h2>
+<div class="menu-item"><h3>Biryani & Rice Items</h3><p>Please confirm dish names and prices with the restaurant.</p></div>
+<div class="menu-item"><h3>Noodles & Fried Rice</h3><p>Please confirm dish names and prices with the restaurant.</p></div>
+</section>
+<section id="beverages"><h2 class="section-title">Beverages & Desserts</h2>
+<div class="menu-item"><h3>Milkshakes & Soft Drinks</h3><p>Please confirm dish names and prices with the restaurant.</p></div>
+<div class="menu-item"><h3>Ice Creams, Waffles & Desserts</h3><p>Please confirm dish names and prices with the restaurant.</p></div>
+</section>
+</div>
+<div id="noResults">No matching dishes found. Try another search.</div>
+</main>
+<footer>VENKY RESIDENCY · Digital Menu</footer>
+<script>
+const search=document.getElementById('search');
+const items=[...document.querySelectorAll('.menu-item')];
+const sections=[...document.querySelectorAll('section')];
+const noResults=document.getElementById('noResults');
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLowerCase(); let total=0;
+ items.forEach(item=>{const match=item.innerText.toLowerCase().includes(q);item.style.display=match?'':'none';if(match)total++;});
+ sections.forEach(section=>{section.style.display=[...section.querySelectorAll('.menu-item')].some(x=>x.style.display!=='none')?'':'none';});
+ noResults.style.display=total?'none':'block';
+});
+</script>
+</body></html>
